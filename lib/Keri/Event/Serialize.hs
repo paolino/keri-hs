@@ -72,11 +72,11 @@ encodeInception
                 , pair "d" (text digest)
                 , pair "i" (text prefix)
                 , pair "s" (text $ toHex sequenceNumber)
-                , pair "kt" (text $ toStr signingThreshold)
+                , pair "kt" (text $ toHex signingThreshold)
                 , pair "k" (list text keys)
-                , pair "nt" (text $ toStr nextThreshold)
+                , pair "nt" (text $ toHex nextThreshold)
                 , pair "n" (list text nextKeys)
-                , pair "bt" (text $ toStr witnessThreshold)
+                , pair "bt" (text $ toHex witnessThreshold)
                 , pair "b" (list text witnesses)
                 , pair "c" (list text config)
                 , pair "a" (list value anchors)
@@ -97,7 +97,6 @@ encodeRotation
         , witnessThreshold
         , witnessesRemoved
         , witnessesAdded
-        , config
         , anchors
         } =
         pairs $
@@ -108,14 +107,13 @@ encodeRotation
                 , pair "i" (text prefix)
                 , pair "s" (text $ toHex sequenceNumber)
                 , pair "p" (text priorDigest)
-                , pair "kt" (text $ toStr signingThreshold)
+                , pair "kt" (text $ toHex signingThreshold)
                 , pair "k" (list text keys)
-                , pair "nt" (text $ toStr nextThreshold)
+                , pair "nt" (text $ toHex nextThreshold)
                 , pair "n" (list text nextKeys)
-                , pair "bt" (text $ toStr witnessThreshold)
-                , pair "ba" (list text witnessesAdded)
+                , pair "bt" (text $ toHex witnessThreshold)
                 , pair "br" (list text witnessesRemoved)
-                , pair "c" (list text config)
+                , pair "ba" (list text witnessesAdded)
                 , pair "a" (list value anchors)
                 ]
 
@@ -153,6 +151,3 @@ encodeReceipt ReceiptData{version, digest, prefix, sequenceNumber} =
 
 toHex :: Int -> T.Text
 toHex n = T.pack (showHex n "")
-
-toStr :: Int -> T.Text
-toStr = T.pack . show

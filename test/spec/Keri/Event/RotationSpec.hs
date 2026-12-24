@@ -18,7 +18,6 @@ spec = do
                         , rcSigningThreshold = 1
                         , rcNextKeys = ["Enext1"]
                         , rcNextThreshold = 1
-                        , rcConfig = []
                         , rcAnchors = []
                         }
                 evt = mkRotation cfg
@@ -34,7 +33,6 @@ spec = do
                         , rcSigningThreshold = 1
                         , rcNextKeys = ["Enext1"]
                         , rcNextThreshold = 1
-                        , rcConfig = []
                         , rcAnchors = []
                         }
                 evt = mkRotation cfg
@@ -50,7 +48,6 @@ spec = do
                         , rcSigningThreshold = 1
                         , rcNextKeys = ["Enext1"]
                         , rcNextThreshold = 1
-                        , rcConfig = []
                         , rcAnchors = []
                         }
                 evt = mkRotation cfg
@@ -66,7 +63,6 @@ spec = do
                         , rcSigningThreshold = 1
                         , rcNextKeys = ["Enext1"]
                         , rcNextThreshold = 1
-                        , rcConfig = []
                         , rcAnchors = []
                         }
                 evt = mkRotation cfg

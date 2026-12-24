@@ -11,10 +11,11 @@ module Keri.KeyState.PreRotation
 --
 -- Implements simplified pre-rotation: each next-key
 -- commitment is the CESR-encoded hash of the public
--- key bytes. During rotation, the revealed public key
+-- key in its CESR text form. During rotation, the revealed public key
 -- is hashed and compared against the commitment.
 
 import Data.Text (Text)
+import Data.Text.Encoding (encodeUtf8)
 import Keri.Cesr.Decode qualified as Cesr
 import Keri.Cesr.DerivationCode
     ( DerivationCode (Blake2bDigest)
@@ -25,13 +26,12 @@ import Keri.Crypto.Blake3 qualified as Blake3
 
 {- | Create a pre-rotation commitment for a public
 key. The commitment is the CESR-encoded hash of the
-raw public key bytes extracted from the CESR-encoded
-key.
+key in its CESR text form, as in KERI, not of its raw bytes.
 -}
 commitKey :: Text -> Either String Text
 commitKey cesrKey = do
-    prim <- Cesr.decode cesrKey
-    let keyHash = Blake3.hash (raw prim)
+    _ <- Cesr.decode cesrKey
+    let keyHash = Blake3.hash (encodeUtf8 cesrKey)
     pure $
         Cesr.encode
             Primitive

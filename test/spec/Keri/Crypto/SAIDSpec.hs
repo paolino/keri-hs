@@ -53,7 +53,6 @@ spec = describe "SAID" $ do
                             , rcSigningThreshold = 1
                             , rcNextKeys = []
                             , rcNextThreshold = 0
-                            , rcConfig = []
                             , rcAnchors = []
                             }
             verifySaid rot `shouldBe` True

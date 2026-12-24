@@ -39,7 +39,6 @@ data RotationConfig = RotationConfig
     , rcSigningThreshold :: Int
     , rcNextKeys :: [Text]
     , rcNextThreshold :: Int
-    , rcConfig :: [Text]
     , rcAnchors :: [Value]
     }
     deriving stock (Show, Eq)
@@ -64,7 +63,6 @@ mkRotation RotationConfig{..} = Rotation finalData
             , witnessThreshold = 0
             , witnessesRemoved = []
             , witnessesAdded = []
-            , config = rcConfig
             , anchors = rcAnchors
             }
     size0 =

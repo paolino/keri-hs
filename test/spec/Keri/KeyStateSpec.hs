@@ -170,7 +170,6 @@ spec = do
                                         0
                                     , rcNextKeys = []
                                     , rcNextThreshold = 0
-                                    , rcConfig = []
                                     , rcAnchors = []
                                     }
                         case applyEvent
@@ -231,7 +230,6 @@ mkTestRotation nextKp ks = do
                 , rcSigningThreshold = 1
                 , rcNextKeys = [newNextCommit]
                 , rcNextThreshold = 1
-                , rcConfig = []
                 , rcAnchors = []
                 }
     pure (mkRotation cfg)
