@@ -71,6 +71,6 @@ graph TD
 
 - **Deterministic JSON**: `Data.Aeson.Encoding.pairs` with explicit field ordering (not HashMap)
 - **SAID**: Serialize with 44-char `#` placeholder in `"d"` field, hash, replace. For inception: `"i"` = `"d"` (self-addressing)
-- **Pre-rotation**: Each next-key commitment = `blake2b_256(publicKeyBytes)`, CESR-encoded as digest
+- **Pre-rotation**: Each next-key commitment = `blake2b_256` of the public key in its CESR text form, CESR-encoded as digest
 - **Version string**: Fixed 6-hex-digit size field avoids the chicken-and-egg sizing problem
 - **Indexed signatures**: `[(Int, Text)]` where index maps to position in the key list

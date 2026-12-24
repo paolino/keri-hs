@@ -11,6 +11,12 @@ import Test.Hspec
 spec :: Spec
 spec = do
     describe "commitKey" $ do
+        it "is the one KERIpy 1.3.5 makes" $ do
+            commitKey "DOkutgVP6bxoKhvPO3WfZas4pM-9gcTR8zQuTMnN7YsL"
+                `shouldBe` Right "FN4uVj9Tg3mpgGPP4flOkbe3EO2bTLx6N3aL05Q1geSF"
+            commitKey "DD7wiVkDMCjI_G_G1JGhJUjnjfau-y18LBkMP3jO8_UL"
+                `shouldBe` Right "FFTi1nuksDHBdKPozuXyaXOTykC90lpPPE1ZqqHE0yuw"
+
         it "produces a digest commitment" $ do
             let key =
                     Cesr.encode $
