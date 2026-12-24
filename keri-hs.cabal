@@ -124,6 +124,8 @@ test-suite unit-tests
     Keri.Crypto.SAIDSpec
     Keri.Event.InceptionSpec
     Keri.Event.InteractionSpec
+    Keri.Event.Keripy
+    Keri.Event.KeripySpec
     Keri.Event.RotationSpec
     Keri.Event.SerializeSpec
     Keri.KelSpec
@@ -131,6 +133,7 @@ test-suite unit-tests
     Keri.KeyStateSpec
 
   build-depends:
+    , aeson
     , base
     , bytestring
     , hspec       >=2.10 && <3

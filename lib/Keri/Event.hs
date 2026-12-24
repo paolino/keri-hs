@@ -80,7 +80,6 @@ data RotationData = RotationData
     , witnessThreshold :: Int
     , witnessesRemoved :: [Text]
     , witnessesAdded :: [Text]
-    , config :: [Text]
     , anchors :: [Value]
     }
     deriving stock (Show, Eq)
