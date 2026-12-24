@@ -7,6 +7,7 @@ import Data.ByteString qualified as BS
 import Data.Foldable (for_)
 import Data.Text (Text)
 import Data.Text qualified as T
+import Data.Text.Encoding (encodeUtf8)
 import Keri.Event
 import Keri.Event.Keripy (keripyEvents)
 import Keri.Event.Serialize (serializeEvent)
@@ -59,7 +60,7 @@ readEvent raw = decodeStrict raw >>= parseMaybe (withObject "event" event)
 
 spec :: Spec
 spec = describe "events made by KERIpy" $
-    for_ (zip [1 :: Int ..] keripyEvents) $ \(n, raw) ->
+    for_ (zip [1 :: Int ..] (map encodeUtf8 keripyEvents)) $ \(n, raw) ->
         it ("are written the same, byte for byte: " <> show n) $ do
             serializeEvent <$> readEvent raw `shouldBe` Just raw
             BS.take 17 (BS.drop 6 raw) `shouldBe` version (BS.length raw)
